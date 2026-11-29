@@ -188,7 +188,7 @@
     background: linear-gradient(160deg, var(--pink) 0%, #f9a8bb 45%, var(--yellow) 100%);
     display: grid; place-items: center; color: #fff;
   }
-  .author-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .author-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block; }
   .author-photo .initials { font-size: clamp(80px, 12vw, 150px); font-weight: 900; letter-spacing: -.05em; }
   .author-photo .badge {
     position: absolute; left: 20px; bottom: 20px; right: 20px;
@@ -441,8 +441,7 @@
   <section id="author">
     <div class="wrap author">
       <div class="author-photo reveal">
-        <!-- Сурет келгенде: <img src="author.jpg" alt="Елубай Гүлайым"> деп ауыстыру -->
-        <div class="initials">ЕГ</div>
+        <img src="author.jpg" alt="Елубай Гүлайым — REELS PRIME курсының авторы" width="900" height="1350" loading="lazy">
         <div class="badge"><b>Елубай Гүлайым</b><span>контент-мейкер · Reels эксперт · наставник</span></div>
       </div>
       <div>
