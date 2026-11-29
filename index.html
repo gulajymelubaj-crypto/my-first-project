@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REELS PRIME — 14 күндік Reels курсы</title>
+<meta name="description" content="REELS PRIME — 14 күндік Reels курсы: 9 негізгі сабақ, 14 күн практика және Reels челлендж.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fff9f1;
+    --cream-2: #f6efe4;
+    --ink: #34222a;
+    --ink-soft: #6b5a5f;
+    --pink: #f47a98;
+    --pink-soft: #ffe3eb;
+    --yellow: #ffe36a;
+    --green: #a3b46d;
+    --green-soft: #eef0d9;
+    --blue: #6e9bcb;
+    --blue-soft: #e3ecf5;
+    --radius: 28px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 249, 241, .85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(52, 34, 42, .08);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+  .logo { font-weight: 900; letter-spacing: -.02em; font-size: 20px; }
+  .logo span { color: var(--pink); }
+  .nav ul { display: flex; gap: 28px; list-style: none; font-weight: 500; font-size: 15px; }
+  .nav ul a { opacity: .75; transition: opacity .2s; }
+  .nav ul a:hover { opacity: 1; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--ink); color: var(--cream);
+    padding: 16px 30px; border-radius: 999px;
+    font-weight: 600; font-size: 16px;
+    transition: transform .2s, background .2s;
+  }
+  .btn:hover { transform: translateY(-2px); background: var(--pink); }
+  .btn.small { padding: 11px 20px; font-size: 14px; }
+  .btn.pink { background: var(--pink); color: #fff; }
+  .btn.pink:hover { background: var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 72px 0 56px; position: relative; }
+  .hero .tag {
+    display: inline-block; background: var(--yellow);
+    padding: 8px 16px; border-radius: 999px;
+    font-weight: 600; font-size: 14px; margin-bottom: 24px;
+    transform: rotate(-2deg);
+  }
+  .hero h1 {
+    font-size: clamp(56px, 13vw, 168px);
+    font-weight: 900; line-height: .9; letter-spacing: -.05em;
+    text-transform: lowercase;
+  }
+  .hero h1 .pink { color: var(--pink); }
+  .hero-bottom {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px;
+    align-items: end; margin-top: 40px;
+  }
+  .hero p.lead { font-size: clamp(18px, 2.2vw, 22px); max-width: 520px; color: var(--ink-soft); }
+  .hero p.lead b { color: var(--ink); }
+  .hero-cta { display: flex; justify-content: flex-end; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+  .stat { border-radius: var(--radius); padding: 28px 24px; }
+  .stat .num { font-size: clamp(44px, 6vw, 64px); font-weight: 900; letter-spacing: -.04em; line-height: 1; }
+  .stat .lbl { margin-top: 8px; font-weight: 500; }
+  .stat:nth-child(1) { background: var(--pink-soft); }
+  .stat:nth-child(2) { background: var(--green-soft); }
+  .stat:nth-child(3) { background: var(--blue-soft); }
+
+  /* ---------- marquee ---------- */
+  .marquee {
+    background: var(--ink); color: var(--cream);
+    overflow: hidden; padding: 18px 0; margin: 24px 0 0;
+    transform: rotate(-1.5deg); width: 104%; margin-left: -2%;
+  }
+  .marquee-track { display: flex; width: max-content; animation: scroll 28s linear infinite; }
+  .marquee-track span {
+    font-size: clamp(22px, 3vw, 34px); font-weight: 800; letter-spacing: -.02em;
+    padding: 0 22px; white-space: nowrap; text-transform: lowercase;
+  }
+  .marquee-track span:nth-child(3n+1)::after { content: " ✦"; color: var(--pink); }
+  .marquee-track span:nth-child(3n+2)::after { content: " ✦"; color: var(--yellow); }
+  .marquee-track span:nth-child(3n)::after   { content: " ✦"; color: var(--green); }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* ---------- sections ---------- */
+  section { padding: 96px 0; }
+  .eyebrow { font-weight: 600; color: var(--pink); text-transform: uppercase; letter-spacing: .12em; font-size: 13px; margin-bottom: 14px; }
+  h2 {
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900; letter-spacing: -.04em; line-height: 1;
+    text-transform: lowercase; margin-bottom: 48px;
+  }
+
+  /* program */
+  .lessons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .lesson {
+    background: #fff; border-radius: var(--radius); padding: 28px;
+    border: 1px solid rgba(52, 34, 42, .07);
+    display: flex; flex-direction: column;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .lesson:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(52, 34, 42, .25); }
+  .lesson .n {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 18px; margin-bottom: 20px;
+  }
+  .lesson:nth-child(4n+1) .n { background: var(--pink); color: #fff; }
+  .lesson:nth-child(4n+2) .n { background: var(--yellow); }
+  .lesson:nth-child(4n+3) .n { background: var(--green); color: #fff; }
+  .lesson:nth-child(4n)   .n { background: var(--blue); color: #fff; }
+  .lesson h3 { font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 16px; }
+  .lesson ul { list-style: none; display: grid; gap: 8px; color: var(--ink-soft); font-size: 15px; }
+  .lesson li { padding-left: 20px; position: relative; }
+  .lesson li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); opacity: .25; }
+
+  /* features */
+  .features-sec { background: var(--cream-2); border-radius: 48px; margin: 0 12px; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feature {
+    border-radius: var(--radius); padding: 32px 28px; min-height: 180px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+    font-size: 22px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2;
+  }
+  .feature .ico { font-size: 34px; }
+  .feature:nth-child(1) { background: var(--pink); color: #fff; }
+  .feature:nth-child(2) { background: var(--yellow); }
+  .feature:nth-child(3) { background: #fff; }
+  .feature:nth-child(4) { background: var(--blue); color: #fff; }
+  .feature:nth-child(5) { background: var(--ink); color: var(--cream); }
+  .feature:nth-child(6) { background: var(--green); color: #fff; }
+
+  /* manifesto */
+  .manifesto { text-align: center; }
+  .manifesto p {
+    font-size: clamp(28px, 4.6vw, 56px); font-weight: 800; letter-spacing: -.035em; line-height: 1.12;
+    max-width: 980px; margin: 0 auto;
+  }
+  .manifesto .hl { background: var(--yellow); padding: 0 .15em; border-radius: 10px; }
+  .manifesto .pk { color: var(--pink); }
+
+  /* cta */
+  .cta {
+    background: var(--ink); color: var(--cream);
+    border-radius: 48px; margin: 0 12px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta h2 { margin-bottom: 20px; }
+  .cta p { color: rgba(255, 249, 241, .7); font-size: 18px; max-width: 520px; margin: 0 auto 36px; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .45; pointer-events: none; }
+  .blob.a { width: 320px; height: 320px; background: var(--pink); top: -120px; left: -80px; }
+  .blob.b { width: 280px; height: 280px; background: var(--blue); bottom: -120px; right: -60px; }
+  .cta .wrap { position: relative; }
+
+  footer { padding: 40px 0; text-align: center; color: var(--ink-soft); font-size: 14px; }
+
+  /* reveal animation */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .marquee-track { animation: none; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px) {
+    .lessons, .features { grid-template-columns: repeat(2, 1fr); }
+    .hero-bottom { grid-template-columns: 1fr; }
+    .hero-cta { justify-content: flex-start; }
+  }
+  @media (max-width: 640px) {
+    .nav ul { display: none; }
+    .wrap { padding: 0 16px; }
+    .hero { padding: 48px 0 40px; }
+    .stats { grid-template-columns: 1fr; margin-top: 40px; }
+    .lessons, .features { grid-template-columns: 1fr; }
+    section { padding: 72px 0; }
+    .features-sec, .cta { margin: 0 8px; border-radius: 32px; }
+    .feature { min-height: 140px; }
+    .btn { width: 100%; }
+    .btn.small { width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">REELS <span>PRIME</span></a>
+    <ul>
+      <li><a href="#program">бағдарлама</a></li>
+      <li><a href="#features">ерекшелігі</a></li>
+      <li><a href="#join">жазылу</a></li>
+    </ul>
+    <!-- TODO: href-ті WhatsApp/Telegram/Instagram сілтемесіне ауыстыру -->
+    <a href="#join" class="btn small">курсқа жазылу</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="tag">✦ 14 күндік Reels курсы</span>
+      <h1>reels<br><span class="pink">prime</span></h1>
+      <div class="hero-bottom">
+        <p class="lead">Жай ғана Reels түсіру емес — <b>өзіңді ашу, шынайы контент жасау</b> және блогыңды жаңа деңгейге шығару жолы.</p>
+        <div class="hero-cta"><a href="#join" class="btn pink">курсқа қатысу →</a></div>
+      </div>
+      <div class="stats">
+        <div class="stat reveal"><div class="num">9</div><div class="lbl">негізгі сабақ</div></div>
+        <div class="stat reveal"><div class="num">14</div><div class="lbl">күн практика</div></div>
+        <div class="stat reveal"><div class="num">1</div><div class="lbl">Reels челлендж</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>жеке бренд</span><span>сценарий</span><span>түсірілім</span><span>монтаж</span><span>прогрев</span><span>сатылым</span><span>алгоритм</span><span>челлендж</span>
+      <span>жеке бренд</span><span>сценарий</span><span>түсірілім</span><span>монтаж</span><span>прогрев</span><span>сатылым</span><span>алгоритм</span><span>челлендж</span>
+    </div>
+  </div>
+
+  <!-- PROGRAM -->
+  <section id="program">
+    <div class="wrap">
+      <div class="eyebrow">9 сабақ</div>
+      <h2>курс бағдарламасы</h2>
+      <div class="lessons">
+        <article class="lesson reveal">
+          <div class="n">01</div>
+          <h3>Reels-ке кіріспе және жеке бренд</h3>
+          <ul>
+            <li>Reels-ке кіріспе</li>
+            <li>Жеке брендті қалыптастыру жолдары</li>
+            <li>Блогтағы позицияны анықтау</li>
+            <li>Reels алгоритмінің жұмыс істеу принципі</li>
+            <li>Алгоритмді өз пайдаңа икемдеу жолдары</li>
+          </ul>
+        </article>
+        <article class="lesson reveal">
+          <div class="n">02</div>
+          <h3>Аналитика және зерттеу</h3>
+          <ul>
+            <li>Блогқа анализ жасау</li>
+            <li>Бәсекелестерге дұрыс анализ жасау</li>
+            <li>Мақсатты аудиторияны зерттеу</li>
+            <li>Трендтерге анализ жасау</li>
+            <li>Контент нәтижелерін талдау</li>
+          </ul>
+        </article>
+        <article class="lesson reveal">
+          <div class="n">03</div>
+          <h3>Reels түрлері мен құрылымы</h3>
+          <ul>
+            <li>Reels-тің негізгі түрлері</li>
+            <li>Reels құрылымы</li>
+            <li>Көрермен назарын алғашқы секундтан аудару</li>
+            <li>Көрілімді арттыру тәсілдері</li>
+          </ul>
+        </article>
+        <article class="lesson reveal">
+          <div class="n">04</div>
+          <h3>Reels форматтары мен тақырыптары</h3>
+          <ul>
+            <li>Reels түсіру форматтары</li>
+            <li>Контент тақырыптарының түрлері</li>
+            <li>Өз нишаңа сай тақырып таңдау</li>
+            <li>Контент идеяларын табу жолдары</li>
+          </ul>
+        </article>
+        <article class="lesson reveal">
+          <div class="n">05</div>
+          <h3>Сценарий жазу</h3>
+          <ul>
+            <li>Сценарий жазу техникалары</li>
+            <li>Назар аудартатын алғашқы сөйлемдер</li>
+            <li>Қызықты оқиға құрастыру</li>
+            <li>Сатылымдық Reels сценарийлері</li>
+            <li>Reels-терге талдау жасау</li>
+          </ul>
+        </article>
+        <article class="lesson reveal">
+          <div class="n">06</div>
+          <h3>Сатылым формулалары</h3>
+          <ul>
+            <li>Контент арқылы сату әдістері</li>
+            <li>Сатылымдық Reels құрастыру</li>
+            <li>Дайын сатылым формулалары</li>
+            <li>Клиенттің қызығушылығын ояту</li>
+          </ul>
+        </article>
+        <article class="lesson reveal">
+          <div class="n">07</div>
+          <h3>Түсірілім және монтаж</h3>
+          <ul>
+            <li>Үй жағдайында сапалы түсірілім жасау</li>
+            <li>Сөйлейтін Reels түсіру</li>
+            <li>Эстетикалық Reels түсіру</li>
+            <li>Жарық, кадр және ракурс таңдау</li>
+            <li>Reels монтаждау техникалары</li>
+          </ul>
+        </article>
+        <article class="lesson reveal">
+          <div class="n">08</div>
+          <h3>Прогрев және сатылым</h3>
+          <ul>
+            <li>Аудиторияны сатылымға дайындау</li>
+            <li>Прогрев жүйесін құру</li>
+            <li>Сенім қалыптастыратын контент</li>
+            <li>Қарсылықтармен жұмыс</li>
+            <li>Сатылымға алып келетін Reels және Stories</li>
+          </ul>
+        </article>
+        <article class="lesson reveal">
+          <div class="n">09</div>
+          <h3>Сатылым воронкасы және триггерлер</h3>
+          <ul>
+            <li>Сатылым воронкасын құру</li>
+            <li>Клиентті сатып алуға жетелейтін триггерлер</li>
+            <li>Сатылым техникалары</li>
+            <li>Жазылушыны клиентке айналдыру</li>
+            <li>Қорытынды сабақ</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="features-sec">
+    <div class="wrap">
+      <div class="eyebrow">практикум</div>
+      <h2>REELS PRIME практикумының ерекшелігі</h2>
+      <div class="features">
+        <div class="feature reveal"><div class="ico">📦</div>Бірге распаковка жасаймыз</div>
+        <div class="feature reveal"><div class="ico">🧭</div>Блогтың бағытын анықтаймыз</div>
+        <div class="feature reveal"><div class="ico">✍️</div>Сценарийлер жазамыз</div>
+        <div class="feature reveal"><div class="ico">🎬</div>Reels түсіріп, жариялаймыз</div>
+        <div class="feature reveal"><div class="ico">🔥</div>14 күндік челленджден өтеміз</div>
+        <div class="feature reveal"><div class="ico">✅</div>Практикалық тапсырмалар орындаймыз</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="manifesto">
+    <div class="wrap reveal">
+      <p>REELS PRIME — жай ғана Reels түсіру емес. Бұл <span class="hl">өзіңді ашу</span>, шынайы контент жасау және блогыңды <span class="pk">жаңа деңгейге</span> шығару жолы.</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="join" class="cta">
+    <div class="blob a"></div><div class="blob b"></div>
+    <div class="wrap">
+      <h2>дайынсың ба?</h2>
+      <p>9 сабақ, 14 күн практика және Reels челлендж. Блогыңды бүгін бастап өзгерт.</p>
+      <!-- TODO: href-ті WhatsApp/Telegram/Instagram сілтемесіне ауыстыру -->
+      <a href="#" class="btn pink">курсқа жазылу →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© REELS PRIME · 14 күндік Reels курсы</div>
+</footer>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
