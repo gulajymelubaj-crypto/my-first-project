@@ -179,6 +179,48 @@
   .blob.b { width: 280px; height: 280px; background: var(--blue); bottom: -120px; right: -60px; }
   .cta .wrap { position: relative; }
 
+
+  /* author */
+  .author { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
+  .author-photo {
+    position: sticky; top: 96px;
+    aspect-ratio: 4 / 5; border-radius: 40px; overflow: hidden;
+    background: linear-gradient(160deg, var(--pink) 0%, #f9a8bb 45%, var(--yellow) 100%);
+    display: grid; place-items: center; color: #fff;
+  }
+  .author-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .author-photo .initials { font-size: clamp(80px, 12vw, 150px); font-weight: 900; letter-spacing: -.05em; }
+  .author-photo .badge {
+    position: absolute; left: 20px; bottom: 20px; right: 20px;
+    background: var(--cream); color: var(--ink); border-radius: 20px; padding: 16px 20px;
+  }
+  .author-photo .badge b { display: block; font-size: 20px; letter-spacing: -.02em; }
+  .author-photo .badge span { color: var(--ink-soft); font-size: 14px; }
+  .author h2 { margin-bottom: 20px; }
+  .author .intro { font-size: clamp(19px, 2.2vw, 23px); font-weight: 500; letter-spacing: -.01em; margin-bottom: 18px; }
+  .author .intro b { background: var(--yellow); padding: 0 .2em; border-radius: 6px; }
+  .author p { color: var(--ink-soft); font-size: 17px; margin-bottom: 16px; }
+  .a-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 32px 0; }
+  .a-stat { background: #fff; border: 1px solid rgba(52, 34, 42, .07); border-radius: 22px; padding: 20px; }
+  .a-stat .num { font-size: clamp(30px, 3.6vw, 42px); font-weight: 900; letter-spacing: -.04em; line-height: 1; }
+  .a-stat .lbl { font-size: 14px; color: var(--ink-soft); margin-top: 6px; }
+  .a-stat:nth-child(1) .num { color: var(--pink); }
+  .a-stat:nth-child(2) .num { color: var(--green); }
+  .a-stat:nth-child(3) .num { color: var(--blue); }
+  .author h3 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; margin: 8px 0 16px; }
+  .wins { list-style: none; display: grid; gap: 10px; margin-bottom: 32px; }
+  .wins li { background: #fff; border-radius: 18px; padding: 14px 18px 14px 52px; position: relative; font-weight: 500; border: 1px solid rgba(52, 34, 42, .06); }
+  .wins li::before {
+    content: "✓"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    width: 26px; height: 26px; border-radius: 50%; background: var(--pink); color: #fff;
+    display: grid; place-items: center; font-size: 13px; font-weight: 800;
+  }
+  .quote { background: var(--ink); color: var(--cream); border-radius: var(--radius); padding: 28px; margin-bottom: 16px; }
+  .quote p { color: rgba(255, 249, 241, .85); margin: 0; font-size: 18px; }
+  .goal { background: var(--pink-soft); border-radius: var(--radius); padding: 28px; }
+  .goal p { color: var(--ink); margin: 0; font-size: 18px; font-weight: 500; }
+  .goal p + p { margin-top: 12px; }
+
   footer { padding: 40px 0; text-align: center; color: var(--ink-soft); font-size: 14px; }
 
   /* reveal animation */
@@ -192,6 +234,8 @@
   /* ---------- responsive ---------- */
   @media (max-width: 900px) {
     .lessons, .features { grid-template-columns: repeat(2, 1fr); }
+    .author { grid-template-columns: 1fr; gap: 32px; }
+    .author-photo { position: relative; top: 0; max-width: 420px; }
     .hero-bottom { grid-template-columns: 1fr; }
     .hero-cta { justify-content: flex-start; }
   }
@@ -201,6 +245,8 @@
     .hero { padding: 48px 0 40px; }
     .stats { grid-template-columns: 1fr; margin-top: 40px; }
     .lessons, .features { grid-template-columns: 1fr; }
+    .a-stats { grid-template-columns: 1fr 1fr; }
+    .a-stat:last-child { grid-column: 1 / -1; }
     section { padding: 72px 0; }
     .features-sec, .cta { margin: 0 8px; border-radius: 32px; }
     .feature { min-height: 140px; }
@@ -217,6 +263,7 @@
     <ul>
       <li><a href="#program">бағдарлама</a></li>
       <li><a href="#features">ерекшелігі</a></li>
+      <li><a href="#author">автор</a></li>
       <li><a href="#join">жазылу</a></li>
     </ul>
     <!-- TODO: href-ті WhatsApp/Telegram/Instagram сілтемесіне ауыстыру -->
@@ -368,6 +415,47 @@
         <div class="feature reveal"><div class="ico">🎬</div>Reels түсіріп, жариялаймыз</div>
         <div class="feature reveal"><div class="ico">🔥</div>14 күндік челленджден өтеміз</div>
         <div class="feature reveal"><div class="ico">✅</div>Практикалық тапсырмалар орындаймыз</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHOR -->
+  <section id="author">
+    <div class="wrap author">
+      <div class="author-photo reveal">
+        <!-- Сурет келгенде: <img src="author.jpg" alt="Елубай Гүлайым"> деп ауыстыру -->
+        <div class="initials">ЕГ</div>
+        <div class="badge"><b>Елубай Гүлайым</b><span>контент-мейкер · Reels эксперт · наставник</span></div>
+      </div>
+      <div>
+        <div class="eyebrow">курс авторы</div>
+        <h2>мен туралы</h2>
+        <p class="intro">Мен — <b>7 жылдық тәжірибесі бар</b> контент-мейкер, Reels эксперт және наставник.</p>
+        <p>Осы уақыт ішінде 100+ қызға Reels әлеміне қадам басуға, блогын дамытуға, өзін тұлға ретінде ашуға және контент арқылы нәтижеге жетуге көмектестім.</p>
+
+        <div class="a-stats">
+          <div class="a-stat reveal"><div class="num">7</div><div class="lbl">жыл тәжірибе</div></div>
+          <div class="a-stat reveal"><div class="num">100+</div><div class="lbl">қызға көмектестім</div></div>
+          <div class="a-stat reveal"><div class="num">60&nbsp;000</div><div class="lbl">органикалық оқырман</div></div>
+        </div>
+
+        <h3>менің жеке тәжірибем</h3>
+        <ul class="wins">
+          <li class="reveal">Reels арқылы ешқандай жарнамасыз, органикалық түрде 60&nbsp;000 оқырман жинадым</li>
+          <li class="reveal">Блог арқылы тұрақты табыс табамын</li>
+          <li class="reveal">Блогымның арқасында жеке көлігімді сатып алдым</li>
+          <li class="reveal">Түрлі танымал брендтермен серіктестік орнаттым</li>
+          <li class="reveal">Шәкірттеріме блог жүргізуде, аудитория жинауда және контент жасауда нақты нәтижелерге жетуге көмектестім</li>
+          <li class="reveal">Үш баланың анасымын, декретте отырып та блогымды дамытып, өз ісімді жүргізіп келемін</li>
+        </ul>
+
+        <div class="quote reveal">
+          <p>Мен үшін блог — жай ғана әлеуметтік желі емес. Бұл — өзіңді танытуға, тұлға ретінде ашылуға, мүмкіндіктеріңді кеңейтуге және тұрақты табыс табуға мүмкіндік беретін құрал.</p>
+        </div>
+        <div class="goal reveal">
+          <p>REELS PRIME курсында мен өзім 7 жыл бойы жинаған тәжірибемді, жұмыс істейтін әдістерімді және контент жасау жүйемді сенімен бөлісемін.</p>
+          <p>Менің мақсатым — саған жай ғана Reels түсіруді үйрету емес, өзіңе тән шынайы блог қалыптастырып, оны жаңа деңгейге шығаруға көмектесу.</p>
+        </div>
       </div>
     </div>
   </section>
