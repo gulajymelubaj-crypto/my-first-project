@@ -83,7 +83,6 @@
   }
   .hero p.lead { font-size: clamp(18px, 2.2vw, 22px); max-width: 520px; color: var(--ink-soft); }
   .hero p.lead b { color: var(--ink); }
-  .hero-cta { display: flex; justify-content: flex-end; }
 
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
   .stat { border-radius: var(--radius); padding: 28px 24px; }
@@ -92,6 +91,61 @@
   .stat:nth-child(1) { background: var(--pink-soft); }
   .stat:nth-child(2) { background: var(--green-soft); }
   .stat:nth-child(3) { background: var(--blue-soft); }
+
+
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 32px; align-items: end; }
+  .hero-text { padding-bottom: 24px; }
+  .hero-grid h1 { font-size: clamp(64px, 10.5vw, 150px); }
+  .hero-grid .lead { margin: 28px 0 32px; }
+  .hero-cta { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: flex-start; }
+  .hero-by { font-size: 15px; color: var(--ink-soft); }
+  .hero-by b { color: var(--ink); }
+  .hero-visual { position: relative; max-width: 500px; width: 100%; justify-self: end; aspect-ratio: 760 / 1137; }
+  .arch {
+    position: absolute; left: 0; right: 0; bottom: 0; top: 16%;
+    border-radius: 999px 999px 40px 40px;
+    background: linear-gradient(170deg, #ffd0dc 0%, var(--pink) 55%, #f6a07c 100%);
+    box-shadow: inset 0 -40px 80px -30px rgba(52, 34, 42, .25);
+  }
+  .arch::after {
+    content: ""; position: absolute; inset: 14px; border-radius: inherit;
+    border: 2px dashed rgba(255, 255, 255, .55);
+  }
+  .hero-visual picture, .hero-visual img {
+    position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; display: block;
+    clip-path: inset(-200px -200px 0 0 round 0 0 40px 40px);
+  }
+  .hero-visual picture { height: 100%; }
+  .sticker {
+    position: absolute; z-index: 2; background: var(--cream); color: var(--ink);
+    border-radius: 18px; padding: 10px 16px; font-size: 13px; line-height: 1.25; font-weight: 500;
+    box-shadow: 0 14px 30px -12px rgba(52, 34, 42, .35);
+    animation: float 5s ease-in-out infinite;
+  }
+  .sticker b { display: block; font-size: 22px; font-weight: 900; letter-spacing: -.03em; }
+  .st1 { left: -4%; top: 34%; transform: rotate(-5deg); }
+  .st1 b { color: var(--pink); }
+  .st2 { right: -2%; top: 22%; background: var(--yellow); transform: rotate(4deg); animation-delay: -1.6s; }
+  .st3 { right: 2%; bottom: 12%; background: var(--ink); color: var(--cream); transform: rotate(-3deg); animation-delay: -3.2s; }
+  .st3 b { color: var(--yellow); }
+  .spark { position: absolute; z-index: 2; font-size: 34px; color: var(--yellow); animation: twinkle 3s ease-in-out infinite; }
+  .spark.s1 { left: 2%; top: 14%; }
+  .spark.s2 { right: 10%; top: 6%; font-size: 22px; color: var(--green); animation-delay: -1.5s; }
+  @keyframes float { 50% { translate: 0 -10px; } }
+  @keyframes twinkle { 50% { opacity: .35; scale: .8; } }
+  @media (prefers-reduced-motion: reduce) { .sticker, .spark { animation: none; } }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { justify-self: center; max-width: 420px; margin-top: 8px; }
+    .hero-text { padding-bottom: 0; }
+  }
+  @media (max-width: 640px) {
+    .hero-visual { max-width: 340px; }
+    .sticker { font-size: 12px; padding: 8px 12px; }
+    .sticker b { font-size: 18px; }
+    .st1 { left: -2%; }
+    .hero-cta .btn { width: 100%; }
+  }
 
   /* ---------- marquee ---------- */
   .marquee {
@@ -310,7 +364,6 @@
     .author { grid-template-columns: 1fr; gap: 32px; }
     .author-photo { position: relative; top: 0; max-width: 420px; }
     .hero-bottom { grid-template-columns: 1fr; }
-    .hero-cta { justify-content: flex-start; }
   }
   @media (max-width: 640px) {
     .nav ul { display: none; }
@@ -349,11 +402,24 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
-      <span class="tag">✦ 14 күндік Reels курсы</span>
-      <h1>reels<br><span class="pink">prime</span></h1>
-      <div class="hero-bottom">
-        <p class="lead">Жай ғана Reels түсіру емес — <b>өзіңді ашу, шынайы контент жасау</b> және блогыңды жаңа деңгейге шығару жолы.</p>
-        <div class="hero-cta"><a href="https://wa.me/77087306285?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20REELS%20PRIME%20%D0%BA%D1%83%D1%80%D1%81%D1%8B%D0%BD%D0%B0%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96" target="_blank" rel="noopener" class="btn pink">курсқа қатысу →</a></div>
+      <div class="hero-grid">
+        <div class="hero-text">
+          <span class="tag">✦ 14 күндік Reels курсы</span>
+          <h1>reels<br><span class="pink">prime</span></h1>
+          <p class="lead">Жай ғана Reels түсіру емес — <b>өзіңді ашу, шынайы контент жасау</b> және блогыңды жаңа деңгейге шығару жолы.</p>
+          <div class="hero-cta"><a href="https://wa.me/77087306285?text=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC%D0%B5%D1%82%D1%81%D1%96%D0%B7%20%D0%B1%D0%B5%21%20REELS%20PRIME%20%D0%BA%D1%83%D1%80%D1%81%D1%8B%D0%BD%D0%B0%20%D0%B6%D0%B0%D0%B7%D1%8B%D0%BB%D2%93%D1%8B%D0%BC%20%D0%BA%D0%B5%D0%BB%D0%B5%D0%B4%D1%96" target="_blank" rel="noopener" class="btn pink">курсқа қатысу →</a><span class="hero-by">автор — <b>Елубай Гүлайым</b></span></div>
+        </div>
+        <div class="hero-visual">
+          <div class="arch"></div>
+          <div class="spark s1">✦</div><div class="spark s2">✦</div>
+          <picture>
+            <source srcset="hero.webp" type="image/webp">
+            <img src="hero.png" alt="Елубай Гүлайым — REELS PRIME курсының авторы" width="760" height="1137" fetchpriority="high">
+          </picture>
+          <div class="sticker st1"><b>60&nbsp;000</b>органикалық оқырман</div>
+          <div class="sticker st2"><b>7 жыл</b>тәжірибе</div>
+          <div class="sticker st3"><b>100+</b>шәкірт</div>
+        </div>
       </div>
       <div class="stats">
         <div class="stat reveal"><div class="num">9</div><div class="lbl">негізгі сабақ</div></div>
