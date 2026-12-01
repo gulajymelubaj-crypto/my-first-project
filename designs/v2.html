@@ -38,7 +38,7 @@ h4{font-family:var(--display);font-weight:var(--dw,400);font-size:24px;margin:16
 .pos li::before{content:"0" counter(i);font:600 12px var(--body);color:var(--accent)}
 footer{padding:70px 0 90px;text-align:center}footer .big{font-size:clamp(36px,5vw,56px);color:var(--accent)}
 footer small{display:block;margin-top:8px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;font-size:11px}
-.switch{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:flex;gap:4px;padding:5px;border-radius:999px;
+.switch{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;z-index:60;display:flex;gap:4px;padding:5px;border-radius:999px;
   background:rgba(20,20,20,.75);backdrop-filter:blur(10px)}
 .switch a{font:600 11px/1 Montserrat,sans-serif;color:#fff;text-decoration:none;padding:9px 13px;border-radius:999px;white-space:nowrap}
 .switch a.on{background:#fff;color:#111}
@@ -163,7 +163,7 @@ h2{text-transform:none}h2 .scr{font-size:1.25em}
 
 <footer><div class="wrap"><p class="scr big">Келесі сабақта кездескенше</p><small>Рилсқа кіріспе · сабақ 01</small></div></footer>
 
-<nav class="switch" aria-label="Дизайн нұсқалары"><a href="v1.html" class="">Қара · қызғылт</a><a href="v2.html" class="on">Шие қызыл</a><a href="v3.html" class="">Лаванда</a><a href="v4.html" class="">Крем · қызғылт</a></nav>
+<nav class="switch" aria-label="Дизайн нұсқалары"><a href="v1.html" class="">1 Қара</a><a href="v2.html" class="on">2 Қызыл</a><a href="v3.html" class="">3 Лаванда</a><a href="v4.html" class="">4 Крем</a><a href="v5.html" class="">5 Көк</a><a href="v6.html" class="">6 Пастель</a><a href="v7.html" class="">7 Ақ-қара</a></nav>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.sec-head,.mod,.view,.heroP,.pillar,.posc,.mid').forEach(el=>{el.classList.add('reveal');io.observe(el)});

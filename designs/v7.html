@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рилсқа кіріспе — ақ-қара</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Bad+Script&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.scr{font-family:var(--script);font-weight:400;font-style:normal}.gv{font-family:'Great Vibes',cursive}.mod .chip{align-self:flex-start}
+.sec{padding:100px 0}.sec-head{margin-bottom:48px}
+.kicker{display:inline-block;font:600 11px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+h2{font-family:var(--display);font-weight:var(--dw,400);font-size:clamp(40px,6.4vw,76px);line-height:1.02;margin:14px 0 16px;letter-spacing:var(--dls,-.01em)}
+h2 .scr{color:var(--accent);font-size:1.12em;letter-spacing:0;text-transform:none}
+.sub{color:var(--muted);max-width:620px}
+.chip{display:inline-block;font:600 10px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:999px;
+  background:var(--chip-bg);color:var(--chip-ink);border:1px solid var(--chip-line,transparent)}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.mod,.view,.pillar,.posc{background:var(--card);color:var(--card-ink);border-radius:var(--r);border:1px solid var(--line,transparent)}
+.mod{padding:26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.mod p{font-size:16px}.mod b{font-weight:700}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.view{overflow:hidden}.view figure{aspect-ratio:4/3;background:#fff;overflow:hidden}
+.view img{width:100%;height:100%;object-fit:cover;transition:transform 1s}.view:hover img{transform:scale(1.05)}
+.vb{padding:24px 26px 28px}
+h3{font-family:var(--display);font-weight:var(--dw,400);font-size:28px;line-height:1.15;margin:14px 0 8px}
+.heroP{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.heroP img{border-radius:var(--r);box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.heroP h3{font-size:clamp(32px,4vw,46px)}.heroP p{color:var(--muted)}
+.mid{font-size:clamp(32px,4vw,46px);margin:90px 0 24px}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pillar{padding:26px 24px}
+h4{font-family:var(--display);font-weight:var(--dw,400);font-size:24px;margin:16px 0 8px;line-height:1.15}
+.pillar ul{list-style:none}.pillar li{padding:11px 0;border-top:1px solid var(--rule);font-size:14.5px}
+.pos{display:grid;grid-template-columns:1fr 1fr;gap:20px}.posc{padding:34px 32px}
+.pos ol{list-style:none;counter-reset:i;margin-top:14px}
+.pos li{counter-increment:i;font-family:var(--display);font-weight:var(--dw,400);font-size:24px;padding:15px 0;border-top:1px solid var(--rule);display:flex;gap:16px;align-items:baseline}
+.pos li::before{content:"0" counter(i);font:600 12px var(--body);color:var(--accent)}
+footer{padding:70px 0 90px;text-align:center}footer .big{font-size:clamp(36px,5vw,56px);color:var(--accent)}
+footer small{display:block;margin-top:8px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+.switch{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;z-index:60;display:flex;gap:4px;padding:5px;border-radius:999px;
+  background:rgba(20,20,20,.75);backdrop-filter:blur(10px)}
+.switch a{font:600 11px/1 Montserrat,sans-serif;color:#fff;text-decoration:none;padding:9px 13px;border-radius:999px;white-space:nowrap}
+.switch a.on{background:#fff;color:#111}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s}.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.pillars{grid-template-columns:1fr 1fr}.heroP{grid-template-columns:1fr;gap:28px}}
+@media(max-width:640px){.wrap{padding:0 16px}.sec{padding:72px 0}.views,.pos,.pillars{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+:root{--bg:#f4f1ea;--ink:#1e1c1a;--muted:#5d5852;--accent:#b5391f;--card:#e8e4da;--card-ink:#1e1c1a;
+--r:0px;--rule:rgba(30,28,26,.18);--chip-bg:transparent;--chip-ink:#b5391f;--chip-line:#b5391f;
+--display:'Cormorant Garamond',serif;--dw:500;--dls:-.03em;--script:'Bad Script',cursive;--body:'Manrope',sans-serif}
+.hero{min-height:100vh;position:relative;color:#fff;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:hidden;padding:110px 0 80px}
+.hero::before{content:"";position:absolute;inset:0;background:url(../assets/hero.jpg) center/cover;filter:grayscale(1) contrast(1.1) brightness(.75);transform:scale(1.05)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.15) 40%,rgba(0,0,0,.7))}
+.hero>*{position:relative;z-index:1}
+.brand{position:absolute;top:26px;left:24px;font:500 22px/1 var(--display);letter-spacing:.06em;z-index:2}
+.brand i{display:block;font:14px/1 var(--script);margin:-4px 0 0 30px;letter-spacing:0}
+.hero h1{font:500 clamp(70px,13vw,170px)/.82 var(--display);letter-spacing:-.04em}
+.hero .scr{display:block;font-size:clamp(26px,3.4vw,40px);line-height:1.25;margin-top:20px;transform:rotate(-3deg)}
+.hero p{max-width:440px;margin:40px auto 0;font-weight:600;font-size:16px}
+.btn{display:inline-block;margin-top:24px;background:#b5391f;color:#fff;font:700 14px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;
+  padding:20px 70px;text-decoration:none}.btn:hover{background:#9b2e18}
+.mod,.pillar,.posc,.view{border:0;box-shadow:none}
+.mod{border-top:3px solid #b5391f}
+.pillar li,.pos li{border-color:rgba(30,28,26,.18)}
+h2{font-size:clamp(48px,7.4vw,92px)}h2 .scr{font-size:.6em;color:#b5391f}
+.view img{filter:grayscale(1)}.view:hover img{filter:none}
+.heroP img{filter:grayscale(1)}
+.doodle{display:block;width:84px;height:60px;margin-bottom:10px}
+.sec-head{position:relative}
+</style></head>
+<body>
+<header class="hero"><span class="brand">REELS<i>lesson</i></span><div class="wrap">
+<h1>Рилсқа<br>кіріспе</h1><span class="scr">алгоритм, бренд<br>және позиция</span>
+<p>Рилс қалай жұмыс істейді, жеке бренд неден тұрады және блогта өз орныңды қалай табасың</p>
+<a class="btn" href="#reels">Сабақты бастау</a></div></header>
+
+<section id="reels" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <svg class="doodle" viewBox="0 0 84 60" fill="none" stroke="#b5391f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22c10-3 30-4 40-1l-3 28c-9 3-25 3-33 0z"/><path d="M48 27c8-2 10 10 0 12"/><path d="M14 30l6 14M24 29l5 16M34 29l3 15"/><path d="M58 8c7-3 18-3 22 0l-2 18c-5 2-14 2-18 0z"/><path d="M60 14l16 0M62 20l12-1"/></svg><span class="kicker">Тақырып 01</span>
+      <h2>Рилс <em class="scr">деген не?</em></h2>
+      <p class="sub">Рилс — бұл жай ғана видео емес. Оның артында өз ережесі бар жүйе тұр.</p>
+    </div>
+    <div class="mods">
+      <article class="mod"><span class="chip">01</span><p><b>Алгоритм бойынша</b> жұмыс жасайтын вертикалды видео.</p></article>
+      <article class="mod"><span class="chip">02</span><p>Дәл <b>алгоритм шешеді</b> — рилсыңызды басқаларға көрсету немесе көрсетпеу.</p></article>
+      <article class="mod"><span class="chip">03</span><p>Рилсқа <b>инструмент</b> ретінде қарауымыз керек.</p></article>
+      <article class="mod"><span class="chip">04</span><p>Алгоритм сенің креативіңе, <b>1045 рет</b> жасаған монтажыңа қарамайды.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="views" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <svg class="doodle" viewBox="0 0 84 60" fill="none" stroke="#b5391f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22c10-3 30-4 40-1l-3 28c-9 3-25 3-33 0z"/><path d="M48 27c8-2 10 10 0 12"/><path d="M14 30l6 14M24 29l5 16M34 29l3 15"/><path d="M58 8c7-3 18-3 22 0l-2 18c-5 2-14 2-18 0z"/><path d="M60 14l16 0M62 20l12-1"/></svg><span class="kicker">Тақырып 02</span>
+      <h2>Рилсқа екі түрлі <em class="scr">көзқарас</em></h2>
+      <p class="sub">Көлікке әдемі сырты үшін қарауға болады — немесе ішінде не жұмыс істеп тұрғанын түсіну үшін.</p>
+    </div>
+    <div class="views">
+      <article class="view"><figure><img src="../assets/car-outside.jpg" alt="Көліктің сырты"></figure>
+        <div class="vb"><span class="chip">Көрермен</span><h3>Сыртқы көзқарас</h3><p>Әдемі, ұнады — әрі қарай айналдырып кетеміз.</p></div></article>
+      <article class="view"><figure><img src="../assets/car-inside.jpg" alt="Көліктің іші"></figure>
+        <div class="vb"><span class="chip">Жасаушы</span><h3>Профессионалды көзқарас</h3><p>Неге жұмыс істейді? Әр детальдың, әр секундтың мағынасы бар.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="brand" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <svg class="doodle" viewBox="0 0 84 60" fill="none" stroke="#b5391f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22c10-3 30-4 40-1l-3 28c-9 3-25 3-33 0z"/><path d="M48 27c8-2 10 10 0 12"/><path d="M14 30l6 14M24 29l5 16M34 29l3 15"/><path d="M58 8c7-3 18-3 22 0l-2 18c-5 2-14 2-18 0z"/><path d="M60 14l16 0M62 20l12-1"/></svg><span class="kicker">Тақырып 03</span>
+      <h2>Жеке <em class="scr">бренд</em></h2>
+    </div>
+    <div class="heroP">
+      <img src="../assets/hero.jpg" alt="Герой персонаж">
+      <div><span class="chip">Қадам 1</span><h3>Герой персонаж құрастыр</h3>
+        <p>Блог — бұл кино, ал сен — оның басты кейіпкерісің. Көрермен контентке емес, адамға жазылады.</p></div>
+    </div>
+    <h3 class="mid">Главный персонаж</h3>
+    <div class="pillars">
+      <div class="pillar"><span class="chip">Модуль 1</span><h4>Стратегия</h4><ul><li>Алгоритм</li><li>Контент саны</li><li>Психология клиентов</li><li>Продукт, маркетинг</li><li>Продажа</li></ul></div>
+      <div class="pillar"><span class="chip">Модуль 2</span><h4>Жеке бренд</h4><ul><li>Внешность</li><li>Киім стиль</li><li>Харизма</li><li>Уникальный</li><li>Оқиға</li></ul></div>
+      <div class="pillar"><span class="chip">Модуль 3</span><h4>Съемка</h4><ul><li>Свет</li><li>Монтаж</li><li>Ракурс, динамика</li><li>Локация</li><li>Визуалдағы уникальность</li></ul></div>
+      <div class="pillar"><span class="chip">Модуль 4</span><h4>Контент құрылымы</h4><ul><li>Сторителлинг</li><li>Тема / ширина ниши</li><li>Триггеры</li><li>Эмоция</li><li>Формат</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="position" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <svg class="doodle" viewBox="0 0 84 60" fill="none" stroke="#b5391f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22c10-3 30-4 40-1l-3 28c-9 3-25 3-33 0z"/><path d="M48 27c8-2 10 10 0 12"/><path d="M14 30l6 14M24 29l5 16M34 29l3 15"/><path d="M58 8c7-3 18-3 22 0l-2 18c-5 2-14 2-18 0z"/><path d="M60 14l16 0M62 20l12-1"/></svg><span class="kicker">Тақырып 04</span>
+      <h2>Блогтағы <em class="scr">позиция</em></h2>
+      <p class="sub">Позиция екі қабаттан тұрады: ішіңдегі сенімділік және сырттан көрінетін бейне.</p>
+    </div>
+    <div class="pos">
+      <div class="posc"><span class="chip">Ішкі</span><ol><li>Мен нені жақсы білемін</li><li>Тоқтамай сөйлей аламын</li><li>Разбор жасай аламын</li></ol></div>
+      <div class="posc"><span class="chip">Сыртқы</span><ol><li>Стиль, образ</li><li>Фраза</li><li>Харизма</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><p class="scr big">Келесі сабақта кездескенше</p><small>Рилсқа кіріспе · сабақ 01</small></div></footer>
+
+<nav class="switch" aria-label="Дизайн нұсқалары"><a href="v1.html" class="">1 Қара</a><a href="v2.html" class="">2 Қызыл</a><a href="v3.html" class="">3 Лаванда</a><a href="v4.html" class="">4 Крем</a><a href="v5.html" class="">5 Көк</a><a href="v6.html" class="">6 Пастель</a><a href="v7.html" class="on">7 Ақ-қара</a></nav>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.sec-head,.mod,.view,.heroP,.pillar,.posc,.mid').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
+</body></html>
