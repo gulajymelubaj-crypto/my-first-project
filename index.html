@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="kk" data-theme="olive">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рилсқа кіріспе</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap&subset=cyrillic,cyrillic-ext" rel="stylesheet">
+<style>
+  :root{
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --sans:"Montserrat", system-ui, sans-serif;
+    --radius:18px;
+  }
+  /* 1 — Зәйтүн (скриншоттағыдай) */
+  [data-theme="olive"]{
+    --bg:#66704f; --bg2:#5b6446; --ink:#f3f1e3; --muted:#d9dac5;
+    --card:#eeeedd; --card-ink:#2f3424; --line:rgba(243,241,227,.35); --accent:#e6dcb8;
+  }
+  /* 2 — Крем / сүт */
+  [data-theme="cream"]{
+    --bg:#f4efe4; --bg2:#ebe4d4; --ink:#2f3424; --muted:#6c6a5c;
+    --card:#fffdf7; --card-ink:#2f3424; --line:rgba(47,52,36,.18); --accent:#7b8560;
+  }
+  /* 3 — Түнгі */
+  [data-theme="night"]{
+    --bg:#1c1e18; --bg2:#23261e; --ink:#ece8d8; --muted:#a9a793;
+    --card:#2b2f24; --card-ink:#ece8d8; --line:rgba(236,232,216,.16); --accent:#c9b98a;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.65;
+       -webkit-font-smoothing:antialiased;transition:background .5s,color .5s}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* тақырып ауыстырғыш */
+  .themes{position:fixed;top:18px;right:18px;z-index:50;display:flex;gap:6px;padding:6px;border-radius:999px;
+          background:color-mix(in srgb,var(--card) 85%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line)}
+  .themes button{font:500 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;border:0;cursor:pointer;
+          padding:9px 14px;border-radius:999px;background:transparent;color:var(--card-ink)}
+  .themes button[aria-pressed="true"]{background:var(--card-ink);color:var(--card)}
+
+  /* hero */
+  header{min-height:100vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:120px 0 80px}
+  header::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;
+          background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%);pointer-events:none}
+  .eyebrow{font:500 12px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,13vw,168px);line-height:.92;letter-spacing:-.02em;margin:28px 0 18px}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lead{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.6vw,28px);color:var(--muted);max-width:640px;margin:0 auto}
+  .toc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:48px}
+  .toc a{font:500 13px/1 var(--sans);color:var(--ink);text-decoration:none;padding:14px 22px;border:1px solid var(--line);border-radius:999px;transition:.3s}
+  .toc a:hover{background:var(--ink);color:var(--bg)}
+
+  section{padding:110px 0;border-top:1px solid var(--line)}
+  section:nth-of-type(even){background:var(--bg2)}
+  .num{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--accent)}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(44px,7vw,84px);line-height:1;letter-spacing:-.015em;margin:10px 0 18px}
+  h3{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.1;margin-bottom:14px}
+  .sub{color:var(--muted);max-width:620px;font-size:16px;margin-bottom:56px}
+
+  /* рилс карточкалары */
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+  .card{background:var(--card);color:var(--card-ink);border-radius:var(--radius);padding:30px 28px;position:relative;
+        box-shadow:0 1px 0 rgba(0,0,0,.04),0 20px 40px -24px rgba(0,0,0,.35);transition:transform .4s}
+  .card:hover{transform:translateY(-4px)}
+  .card .n{font-family:var(--serif);font-size:56px;line-height:1;opacity:.25;font-style:italic}
+  .card p{font-size:16px;margin-top:14px}
+  .card strong{font-weight:600}
+
+  .quote{font-family:var(--serif);font-size:clamp(28px,4vw,46px);line-height:1.2;font-style:italic;text-align:center;
+         max-width:860px;margin:90px auto 0;color:var(--ink)}
+  .quote span{color:var(--accent)}
+
+  /* екі көзқарас */
+  .views{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px}
+  .view{background:var(--card);color:var(--card-ink);border-radius:var(--radius);overflow:hidden}
+  .view figure{aspect-ratio:4/3;overflow:hidden;background:#fff}
+  .view img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+  .view:hover img{transform:scale(1.05)}
+  .view .body{padding:26px 28px 30px}
+  .tag{display:inline-block;font:600 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:8px 12px;border-radius:999px;
+       border:1px solid currentColor;opacity:.7;margin-bottom:14px}
+
+  /* герой */
+  .hero-split{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+  .hero-split img{border-radius:var(--radius);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+  .hero-split p{font-size:17px;color:var(--muted)}
+
+  /* бас кейіпкер — 4 бағыт */
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .pillar{background:var(--card);color:var(--card-ink);border-radius:var(--radius);padding:30px 26px}
+  .pillar ul{list-style:none;margin-top:8px}
+  .pillar li{padding:12px 0;border-top:1px solid color-mix(in srgb,var(--card-ink) 14%,transparent);font-size:14.5px;display:flex;gap:12px;align-items:baseline}
+  .pillar li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;transform:translateY(-2px)}
+  [data-theme="olive"] .pillar li::before{background:#66704f}
+
+  /* позиция */
+  .pos{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .pos .card{padding:40px 36px}
+  .pos ol{list-style:none;counter-reset:i;margin-top:10px}
+  .pos li{counter-increment:i;font-family:var(--serif);font-size:26px;line-height:1.3;padding:16px 0;
+          border-top:1px solid color-mix(in srgb,var(--card-ink) 14%,transparent);display:flex;gap:18px}
+  .pos li::before{content:"0" counter(i);font:500 12px/2.6 var(--sans);letter-spacing:.1em;opacity:.5}
+
+  footer{padding:70px 0;text-align:center;border-top:1px solid var(--line)}
+  footer .sign{font-family:var(--serif);font-style:italic;font-size:30px}
+  footer small{display:block;margin-top:10px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .pillars{grid-template-columns:1fr 1fr}
+    .hero-split{grid-template-columns:1fr;gap:32px}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    section{padding:80px 0}
+    .views,.pos,.pillars{grid-template-columns:1fr}
+    .themes{top:auto;bottom:14px;right:50%;transform:translateX(50%)}
+    .themes button{padding:9px 11px}
+  }
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<div class="themes" role="group" aria-label="Дизайн нұсқасы">
+  <button data-set="olive" aria-pressed="true">Зәйтүн</button>
+  <button data-set="cream" aria-pressed="false">Крем</button>
+  <button data-set="night" aria-pressed="false">Түнгі</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Кіріспе сабақ · 01</div>
+    <h1>Рилсқа<br><em>кіріспе</em></h1>
+    <p class="lead">Алгоритм, жеке бренд және блогтағы өз позицияң — бәрі бір жерде.</p>
+    <nav class="toc">
+      <a href="#reels">Рилс деген не</a>
+      <a href="#views">Екі көзқарас</a>
+      <a href="#brand">Жеке бренд</a>
+      <a href="#position">Блогтағы позиция</a>
+    </nav>
+  </div>
+</header>
+
+<section id="reels">
+  <div class="wrap">
+    <div class="num reveal">I.</div>
+    <h2 class="reveal">Рилс</h2>
+    <p class="sub reveal">Рилс — бұл жай ғана видео емес. Оның артында өз ережесі бар жүйе тұр.</p>
+    <div class="grid4">
+      <div class="card reveal"><div class="n">01</div><p><strong>Алгоритм бойынша</strong> жұмыс жасайтын вертикалды видео.</p></div>
+      <div class="card reveal"><div class="n">02</div><p>Дәл <strong>алгоритм шешеді</strong> — рилсыңызды басқаларға көрсету немесе көрсетпеу.</p></div>
+      <div class="card reveal"><div class="n">03</div><p>Рилсқа <strong>инструмент</strong> ретінде қарауымыз керек.</p></div>
+      <div class="card reveal"><div class="n">04</div><p>Алгоритм сенің креативіңе, <strong>1045 рет</strong> жасаған монтажыңа қарамайды.</p></div>
+    </div>
+    <p class="quote reveal">«Рилс — <span>шығармашылық</span> қана емес, <span>құрал</span>»</p>
+  </div>
+</section>
+
+<section id="views">
+  <div class="wrap">
+    <div class="num reveal">II.</div>
+    <h2 class="reveal">Рилсқа екі түрлі<br>көзқараспен қарауға болады</h2>
+    <p class="sub reveal">Көлікке әдемі сырты үшін қарауға болады — немесе оның ішінде не жұмыс істеп тұрғанын түсіну үшін.</p>
+    <div class="views">
+      <article class="view reveal">
+        <figure><img src="assets/car-outside.jpg" alt="Көліктің сырты"></figure>
+        <div class="body"><span class="tag">Көрермен</span><h3>Сыртқы көзқарас</h3><p>Әдемі, жылдам, ұнады — әрі қарай айналдырып кетеміз.</p></div>
+      </article>
+      <article class="view reveal">
+        <figure><img src="assets/car-inside.jpg" alt="Көліктің іші, механизмі"></figure>
+        <div class="body"><span class="tag">Жасаушы</span><h3>Профессионалды көзқарас</h3><p>Неге жұмыс істейді? Әр детальдың, әр секундтың мағынасы бар.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="brand">
+  <div class="wrap">
+    <div class="num reveal">III.</div>
+    <h2 class="reveal">Жеке бренд</h2>
+    <div class="hero-split" style="margin-top:40px">
+      <img class="reveal" src="assets/hero.jpg" alt="Герой персонаж: стратегия, жеке бренд, съемка, сторителлинг, стиль, харизма">
+      <div class="reveal">
+        <span class="tag">Қадам 1</span>
+        <h3 style="font-size:44px">Герой персонаж құрастыр</h3>
+        <p>Блог — бұл кино, ал сен — оның басты кейіпкерісің. Көрермен контентке емес, адамға жазылады.</p>
+      </div>
+    </div>
+
+    <h3 class="reveal" style="font-size:44px;margin:100px 0 10px">Главный персонаж</h3>
+    <p class="sub reveal">Басты кейіпкер төрт тіректен тұрады.</p>
+    <div class="pillars">
+      <div class="pillar reveal"><h3>Стратегия</h3><ul>
+        <li>Алгоритм</li><li>Контент саны</li><li>Психология клиентов</li><li>Продукт, маркетинг</li><li>Продажа</li></ul></div>
+      <div class="pillar reveal"><h3>Жеке бренд</h3><ul>
+        <li>Внешность</li><li>Киім стиль</li><li>Харизма</li><li>Уникальный</li><li>Оқиға</li></ul></div>
+      <div class="pillar reveal"><h3>Съемка</h3><ul>
+        <li>Свет</li><li>Монтаж</li><li>Ракурс, динамика</li><li>Локация</li><li>Визуалдағы уникальность</li></ul></div>
+      <div class="pillar reveal"><h3>Контент құрылымы</h3><ul>
+        <li>Сторителлинг</li><li>Тема / ширина ниши</li><li>Триггеры</li><li>Эмоция</li><li>Формат</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="position">
+  <div class="wrap">
+    <div class="num reveal">IV.</div>
+    <h2 class="reveal">Блогтағы позиция</h2>
+    <p class="sub reveal">Позиция екі қабаттан тұрады: ішіңдегі сенімділік және сырттан көрінетін бейне.</p>
+    <div class="pos">
+      <div class="card reveal"><span class="tag">Ішкі</span><h3>Ішкі позиция</h3><ol>
+        <li>Мен нені жақсы білемін</li><li>Тоқтамай сөйлей аламын</li><li>Разбор жасай аламын</li></ol></div>
+      <div class="card reveal"><span class="tag">Сыртқы</span><h3>Сыртқы позиция</h3><ol>
+        <li>Стиль, образ</li><li>Фраза</li><li>Харизма</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="sign">Келесі сабақта кездескенше</div>
+    <small>Рилсқа кіріспе · сабақ 01</small>
+  </div>
+</footer>
+
+<script>
+  const root=document.documentElement, btns=document.querySelectorAll('.themes button');
+  function setTheme(t){root.dataset.theme=t;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===t));
+    try{localStorage.setItem('theme',t)}catch(e){}}
+  try{const s=localStorage.getItem('theme');if(s)setTheme(s)}catch(e){}
+  btns.forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.set)));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
