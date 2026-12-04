@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reels 2027 гайды</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday guide for creators, confident and warm, follows the person's course-poster design
+   IDEA a creator's course poster: dark sheet, lime stickers, white programme panel with "+" lines
+   PICTURE three Reels phone frames with lime corner stickers naming a format, a thin hand-drawn line looping through
+   COLOUR charcoal #1e1e1e ground, white #f4f4f2 panels, lime #e3f5a3 accent, grey text #9a9a96 (fixed: one visual world)
+   TYPE Onest 500 display + Onest 400 text
+   LAYOUT laptop: title and intro left, phones right; white contents panel below; format cards in two columns. Phone: title, phones, panel, cards */
+:root{color-scheme:dark;--bg:#1e1e1e;--bg2:#272726;--ink:#f4f4f2;--mut:#a3a39e;--lime:#e3f5a3;--paper:#f6f6f3;--pink:#141414;--line:#3a3a38}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(36px,5vw,72px)}
+h1{font-weight:500;font-size:clamp(36px,5.6vw,68px);line-height:1.04;letter-spacing:-.025em;margin:18px 0 22px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--lime)}
+h2{font-weight:500;font-size:clamp(28px,3.6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h3{font-weight:600;font-size:22px;line-height:1.2;margin:0;letter-spacing:-.01em}
+p{margin:0 0 14px}
+.pill{display:inline-block;background:var(--lime);color:var(--pink);border-radius:999px;padding:8px 18px;font-weight:500;font-size:15px;white-space:nowrap}
+.lead{font-size:clamp(18px,1.8vw,22px);line-height:1.4;max-width:34em;color:var(--ink)}
+.sub{color:var(--mut);max-width:38em}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.loop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero>*{position:relative;z-index:1}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+.ph{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:linear-gradient(170deg,#5b5b58,#2b2b2a 70%);box-shadow:inset 0 0 0 1px #4a4a47}
+.ph:nth-child(2){transform:translateY(-28px)}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph .ui{position:absolute;right:8px;top:42%;display:grid;gap:12px}
+.ph .ui i{display:block;width:16px;height:16px;border-radius:50%;border:2px solid #d9d9d5;opacity:.8}
+.ph .bar{position:absolute;left:10px;right:44px;bottom:68px;display:grid;gap:5px}
+.ph .bar b{display:block;height:6px;border-radius:3px;background:#d9d9d5;opacity:.55}
+.ph .bar b:last-child{width:60%}
+.stk{position:absolute;left:0;bottom:0;background:var(--lime);color:var(--pink);border-radius:0 18px 0 0;padding:10px 12px 9px;font-weight:600;font-size:clamp(14px,1.6vw,19px);line-height:1.05;max-width:88%}
+.stk small{display:block;font-weight:500;font-size:11px;margin-bottom:3px;opacity:.75}
+.panel{background:var(--paper);color:#161616;border-radius:22px;padding:clamp(20px,3vw,36px)}
+.pgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(20px,4vw,48px)}
+.panel h2{color:#161616}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.tags span{background:var(--lime);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;white-space:nowrap}
+.toc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px}
+.toc a{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #dcdcd6;color:#161616;text-decoration:none;font-weight:500;min-height:44px;align-items:center}
+.toc a:hover{color:#5c7a00}
+.toc a:focus-visible{outline:2px solid #161616;outline-offset:2px}
+.toc a span{color:#7b7b74;font-weight:400;flex:none;width:1.6em}
+.shift{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.sh{background:var(--bg2);border-radius:20px;padding:22px}
+.sh .f{color:var(--mut);text-decoration:line-through;text-decoration-color:#6a6a66}
+.sh .ar{display:block;margin:10px 0;width:44px;height:20px}
+.sh .t{font-size:clamp(22px,2.4vw,28px);font-weight:500;color:var(--lime);line-height:1.1}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.card{position:relative;background:var(--paper);color:#161616;border-radius:22px;padding:24px 24px 26px;display:flex;flex-direction:column;gap:12px}
+.card .hd{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;background:var(--lime);border-radius:14px;width:54px;height:54px;display:grid;place-items:center;font-weight:600;font-size:22px}
+.card .lab{color:#6b6b64;font-size:15px;margin-top:4px;line-height:1.35}
+.formula{background:#ecf6c8;border-radius:14px;padding:12px 14px;font-weight:500}
+.formula small{display:block;color:#5d6b2b;font-size:13px;font-weight:500;margin-bottom:2px}
+.ex{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ex li{padding-left:18px;position:relative;line-height:1.4}
+.ex li::before{content:"+";position:absolute;left:0;font-weight:600;color:#161616}
+.note{border-top:1px solid #dcdcd6;padding-top:12px;color:#3c3c38;font-size:15px}
+.note b{font-weight:600}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;list-style:none;margin:0;padding:0}
+.steps li{background:#161616;color:var(--lime);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500;white-space:nowrap}
+.steps li+li::before{content:"→";color:#161616;margin:0 8px 0 -2px;background:none}
+.steps li+li{position:relative}
+.wide{grid-column:1/-1}
+.end{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+.end .pill{margin-top:6px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding-block:22px}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.phones{max-width:460px}.cards{grid-template-columns:minmax(0,1fr)}.shift{grid-template-columns:minmax(0,1fr)}.end{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.toc{grid-template-columns:minmax(0,1fr)}.ph:nth-child(2){transform:translateY(-14px)}.ph .ui{display:none}}
+@media(prefers-reduced-motion:no-preference){.loop path{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 3.2s ease-out .2s forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap hero">
+    <svg class="loop" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 520 C 200 470, 380 560, 520 430 S 640 120, 560 90 S 470 210, 640 260 S 980 200, 1060 60 S 1180 -10, 1240 40" fill="none" stroke="#8d8d88" stroke-width="1.2"/></svg>
+    <div>
+      <span class="pill">Гайд · Instagram Reels 2027</span>
+      <h1>2027 жылы <em>тренд</em> болатын 12 Reels форматы</h1>
+      <p class="lead">Жай ғана әдемі видео емес — адамды тоқтататын, эмоция тудыратын, сендіретін және бөлісуге мәжбүрлейтін контент алға шығады.</p>
+      <p class="sub">Мұнда тек тренд атаулары емес: бүгін түсіріп бастауға болатын нақты форматтар, тақырыптар мен сценарийлер.</p>
+    </div>
+    <div class="phones" aria-hidden="true" id="phones"></div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="panel pgrid">
+      <div>
+        <h2>Гайдтың ішінде</h2>
+        <div class="tags"><span>12 формат</span><span>47 дайын идея</span><span>Сценарий формуласы</span></div>
+        <p style="color:#4a4a45">Әр форматта: не үшін жұмыс істейді, формуласы және бірден түсіруге болатын мысалдар. Тақырыпты басып, бөлімге өтіңіз.</p>
+      </div>
+      <ol class="toc" id="toc"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>2027 жылғы басты бағыт</h2>
+    <p class="sub">Менің болжамым бойынша, Reels үш бағытта өзгереді:</p>
+    <div class="shift" id="shift"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>12 формат: түсіруге дайын идеялар</h2>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap end">
+    <div>
+      <h2>Тренд қайталама — <em style="font-style:normal;color:var(--lime)">өз стиліңді</em> тап</h2>
+      <p class="sub">Бір форматты таңда, бүгін бір видео түсір. Мінсіз болуы шарт емес: 2027 жылы адамдар шынайылыққа сенеді.</p>
+    </div>
+    <div class="panel">
+      <h3 style="margin-bottom:10px">Бастауға арналған 3 қадам</h3>
+      <ul class="ex">
+        <li>12 форматтың ішінен өзіңе жақын 2–3 форматты таңда.</li>
+        <li>Әрқайсысынан бір мысалды алып, өз тақырыбыңа бейімде.</li>
+        <li>Аптасына бір сериялық Reels бастап, нәтижені бақыла.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Reels 2027 · тренд форматтар гайды</div></footer>
+
+<script>
+{
+const F=[
+ {t:"POV",l:"Көрермен өзін оқиғаның ішінде сезінеді",f:"«Сен ... болған кезде»",ex:["POV: Сен Reels түсіргің келеді, бірақ камерадан ұяласың.","POV: Бір видеоң 1 миллион қаралым жинады, енді келесі видеоңды түсіре алмай жүрсің.","POV: Клиентің «маған жай ғана бір видео түсіріп берші» дейді."]},
+ {t:"Шынайы өмір",l:"Мінсіз емес, тірі контент",n:"Мұнда монтаждан гөрі адамның <b>шынайылығы</b> маңызды.",ex:["Менің блогер ретіндегі бір күнім.","Контент түсірудің ешкім айтпайтын қиындықтары.","Камера өшкеннен кейінгі өмірім.","Бүгін ештеңе жоспардағыдай болмады."]},
+ {t:"Микро-білім",l:"15–40 секундта бір нақты нәтиже",ex:["Reels қаралымын түсіретін 3 қате.","Алғашқы 3 секундта көрерменді ұстап қалудың тәсілі.","Видеоға сценарийді 5 минутта жазу.","Телефонмен сапалы видео түсірудің 3 әдісі."]},
+ {t:"Storytelling",l:"Оқиғаны соңына дейін көргізу",st:["Қызықты бастама","Қиындық","Күтпеген жағдай","Шешім","Қорытынды"],ex:["Менің өмірімді өзгерткен бір шешім.","Бір клиентпен болған қызық оқиға.","Нөлден бастаған кезімде жіберген ең үлкен қатем.","Бір жыл бұрынғы өзіме айтар 3 сөзім."]},
+ {t:"AI + адам",l:"Жасанды интеллектіні шығармашылыққа пайдалану",n:"<b>Маңыздысы:</b> AI-ды қолдану ғана емес, өзіңнің ойың мен мінезіңді қосу.",ex:["ChatGPT көмегімен 30 күндік контент жоспарлау.","Бір фотодан 5 түрлі видео идея жасау.","AI жасаған сценарий мен адамның сценарийін салыстыру.","AI көмегімен видео монтаждау."]},
+ {t:"Before / After",l:"Өзгерісті көрсету",ex:["Бұрынғы Reels пен қазіргі Reels.","Бір айдағы парақша өзгерісі.","Видеоның монтажға дейінгі және кейінгі түрі.","Клиенттің нәтижесі."]},
+ {t:"Мифтерді бұзу",l:"Аудиториямен пікірталас тудыру",ex:["Reels түсіру үшін қымбат камера керек емес.","Күн сайын видео салу міндетті емес.","10 мың жазылушы болмаса, сату мүмкін емес деген қате.","Барлық трендті қайталау керек емес."]},
+ {t:"Сериялық Reels",l:"Бір тақырыпты бірнеше бөлімге бөлу",n:"Мұндай формат көрерменге <b>келесі бөлімді күткізеді</b>.",ex:["30 күнде Reels үйренеміз. 1-бөлім.","Жаңадан блог бастаған адамның күнделігі.","7 күнде алғашқы 1000 оқырманға жетуге тырысамын.","Бір бизнеске 7 күн контент жасап көремін."]},
+ {t:"Контенттегі юмор",l:"Таныс жағдайды күлкілі көрсету",ex:["Клиент: «Бір видеоға 5 минут қана кетеді ғой».","Блогердің видео түсірер алдындағы және кейінгі жағдайы.","100 идеясы бар, бірақ видео түсірмейтін адам.","Жазылушы мен блогердің диалогы."]},
+ {t:"Search Reels",l:"Адамдар іздейтін сұрақтарға жауап",n:"Тақырыпты <b>экранға анық жазып</b>, видеода сұраққа нақты жауап бер.",ex:["Reels қалай түсіреді?","Instagram-да оқырман қалай көбейеді?","Блогты нөлден қалай бастау керек?","Reels монтажын қай бағдарламадан жасайды?"]},
+ {t:"Бір видео — бір күшті ой",l:"Қысқа, есте қалатын бір идея",ex:["Сенің проблемаң идеяның жоқтығында емес, бастамауыңда.","Адамдар мінсіз адамға емес, өзіне ұқсайтын адамға сенеді.","Контентіңді бәріне ұнатуға тырыспа.","Көп қаралымнан бұрын дұрыс аудитория жина."]},
+ {t:"Контент арқылы сату",l:"Өнімді емес, нәтижені көрсету",ex:["Менің курсымда оқушы қандай нәтиже алды?","Бұл өнім кімге керек және не үшін?","Клиенттің сатып алғанға дейінгі күмәні.","Бір қызметтің қалай орындалатынын көрсету."]}
+];
+const S=[["Жасандылық","Шынайылық"],["Қаралым","Сенім"],["Тренд қайталау","Жеке стиль"]];
+const $=id=>document.getElementById(id);
+$("toc").innerHTML=F.map((x,i)=>`<li><a href="#f${i+1}"><span>${i+1}</span>${x.t}</a></li>`).join("");
+const arrow=`<svg class="ar" viewBox="0 0 44 20" aria-hidden="true"><path d="M2 10 H38 M30 3 L39 10 L30 17" fill="none" stroke="#e3f5a3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+$("shift").innerHTML=S.map(([a,b])=>`<div class="sh"><div class="f">${a}</div>${arrow}<div class="t">${b}</div></div>`).join("");
+$("cards").innerHTML=F.map((x,i)=>`<article class="card${i===3?" wide":""}" id="f${i+1}">
+ <div class="hd"><div class="num">${i+1}</div><div><h3>${x.t}</h3><div class="lab">${x.l}</div></div></div>
+ ${x.f?`<div class="formula"><small>Формуласы</small>${x.f}</div>`:""}
+ ${x.st?`<div class="formula"><small>Сценарий формуласы</small><ol class="steps">${x.st.map(s=>`<li>${s}</li>`).join("")}</ol></div>`:""}
+ <ul class="ex">${x.ex.map(e=>`<li>${e}</li>`).join("")}</ul>
+ ${x.n?`<div class="note">${x.n}</div>`:""}
+</article>`).join("");
+/* phone frames with simple figures */
+const P=[["1-формат","POV"],["4-формат","Storytelling"],["5-формат","AI + адам"]];
+const fig=(k)=>{const c=["#cfcfca","#bdbdb8","#d8d8d3"][k];return `<svg viewBox="0 0 90 160" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="g${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a6a66"/><stop offset="1" stop-color="#2a2a29"/></linearGradient></defs><rect width="90" height="160" fill="url(#g${k})"/><ellipse cx="45" cy="64" rx="17" ry="20" fill="${c}"/><path d="M28 58 C 28 36, 64 34, 63 60 C 60 46, 36 44, 28 58Z" fill="#1c1c1b"/><path d="M8 160 C 10 116, 26 98, 45 98 S 80 116, 82 160Z" fill="${c}" opacity=".9"/><path d="M45 98 C 34 98, 30 104, 30 108 L45 120 L60 108 C60 104,56 98,45 98Z" fill="#2c2c2b" opacity=".35"/></svg>`};
+$("phones").innerHTML=P.map(([s,t],k)=>`<div class="ph">${fig(k)}<div class="ui"><i></i><i></i><i></i></div><div class="bar"><b></b><b></b></div><div class="stk"><small>${s}</small>${t}</div></div>`).join("");
+}
+</script>
+</body>
+</html>
