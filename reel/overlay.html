@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Oswald:wght@600;700&family=Playfair:ital,opsz,wght@1,5..1200,500;1,5..1200,600&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-variant-numeric:lining-nums}
+#root{position:absolute;inset:0}
+.layer{position:absolute;left:0;right:0}
+/* subtitles */
+#sub{top:1435px;display:flex;justify-content:center;padding:0 70px}
+.line{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 30px;max-width:940px;transform-origin:50% 60%}
+.w{font-family:'Montserrat';font-weight:900;font-size:70px;line-height:1.12;color:#fff;
+   -webkit-text-stroke:14px #140a08;paint-order:stroke fill;text-shadow:0 4px 0 rgba(0,0,0,.35),0 6px 22px rgba(0,0,0,.55);display:inline-block;transform-origin:50% 70%}
+.w.y{color:#FFD93B}.w.b{color:#4FC3FF}
+.w.dim{opacity:.62}
+/* hook */
+#hook{top:150px;text-align:center}
+#hook .t{font-family:'Oswald';font-weight:700;font-size:96px;line-height:1;color:#fff;text-transform:uppercase;text-shadow:0 6px 26px rgba(0,0,0,.55)}
+#hook .s{font-family:'Playfair';font-style:italic;font-weight:600;font-size:66px;color:#FFD93B;margin-top:6px;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+/* steps */
+#steps{top:170px;display:flex;justify-content:center;gap:18px}
+.st{display:flex;align-items:center;gap:12px;padding:12px 26px 12px 12px;border-radius:999px;background:rgba(20,10,10,.45);backdrop-filter:blur(6px);border:2px solid rgba(255,255,255,.25);font-family:'Montserrat';font-weight:800;font-size:30px;color:rgba(255,255,255,.75);letter-spacing:.02em}
+.st i{font-style:normal;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.18);font-family:'Oswald';font-size:30px;color:#fff}
+.st.on{background:#FFD93B;color:#1d1300;border-color:#FFD93B}
+.st.on i{background:#1d1300;color:#FFD93B}
+.st.done{color:#fff}.st.done i{background:#4FC3FF;color:#06233a}
+/* callout */
+#call{top:0;height:1920px}
+.co{position:absolute;left:900px;top:600px;width:0;height:0}
+.co .in{position:absolute;left:0;top:0;transform-origin:0 0}
+.big{position:absolute;transform:translate(-50%,-50%);font-family:'Oswald';font-weight:700;color:#fff;line-height:1;white-space:nowrap;
+     text-shadow:0 10px 40px rgba(0,0,0,.45)}
+.big .ol{position:absolute;inset:0;color:transparent;-webkit-text-stroke:4px #FFD93B;transform:translate(10px,10px);z-index:-1}
+.lbl{position:absolute;transform:translate(-50%,0);white-space:nowrap;display:flex;align-items:center;gap:12px;background:#FFD93B;color:#1d1300;font-family:'Montserrat';font-weight:900;font-size:34px;padding:10px 22px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.lbl svg{width:38px;height:38px}
+.rays{position:absolute;left:0;top:0}
+.ray{position:absolute;left:0;top:0;width:10px;border-radius:6px;background:#FFD93B;transform-origin:50% 0}
+.ring{position:absolute;border-radius:50%;border:6px solid #4FC3FF;transform:translate(-50%,-50%)}
+/* cta */
+.ctabox{position:absolute;transform:translate(-50%,-50%);background:#FFD93B;color:#1d1300;font-family:'Oswald';font-weight:700;font-size:150px;line-height:1;padding:18px 54px 26px;border-radius:34px;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+</style></head>
+<body><div id="root">
+  <div id="hook" class="layer"></div>
+  <div id="steps" class="layer"></div>
+  <div id="call" class="layer"></div>
+  <div id="sub" class="layer"></div>
+</div>
+<script>
+const ICONS={
+ star:'<path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z" fill="currentColor"/>',
+ spark:'<path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z" fill="currentColor"/>',
+ check:'<rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
+ target:'<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/>',
+ wheel:'<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" stroke="currentColor" stroke-width="1.8"/>',
+ rocket:'<path d="M12 2c4 2 6 6 6 11l-3 3H9l-3-3C6 8 8 4 12 2z" fill="currentColor"/><circle cx="12" cy="10" r="2" fill="#FFD93B"/><path d="M9 18l-2 4M15 18l2 4M12 18v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ step:'<path d="M3 20h5v-5h5v-5h5V5h3" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
+ chat:'<path d="M4 4h16a2 2 0 012 2v10a2 2 0 01-2 2H9l-5 4v-4a2 2 0 01-2-2V6a2 2 0 012-2z" fill="currentColor"/>'
+};
+const icon=k=>`<svg viewBox="0 0 24 24">${ICONS[k]||''}</svg>`;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const easeOut=x=>1-Math.pow(1-cl(x),3);
+const backOut=(x,s=2.2)=>{x=cl(x)-1;return 1+(s+1)*x*x*x+s*x*x};
+const elastic=x=>{x=cl(x);if(x===0||x===1)return x;return Math.pow(2,-10*x)*Math.sin((x*10-.75)*2.094)+1};
+
+let P=null;
+async function init(plan){P=plan;await document.fonts.ready;
+  document.getElementById('steps').innerHTML=['АУДИТ','ЖОСПАР','ӘРЕКЕТ'].map((n,i)=>`<div class="st" id="st${i}"><i>${i+1}</i>${n}</div>`).join('');
+  document.getElementById('hook').innerHTML=`<div class="t">${P.hook.title}</div><div class="s">${P.hook.sub}</div>`;
+}
+
+function render(t){
+  // ---- hook
+  const H=document.getElementById('hook'),h=P.hook;
+  if(t<h.e+.3){const a=easeOut((t-h.s)/.35),o=cl((h.e+.3-t)/.3);
+    H.style.opacity=Math.min(a,o);H.style.transform=`translateY(${(1-a)*-40}px) scale(${.9+.1*backOut((t-h.s)/.45)})`;
+    H.children[1].style.opacity=easeOut((t-.35)/.35);H.children[1].style.transform=`translateY(${(1-easeOut((t-.35)/.35))*20}px)`;
+  }else H.style.opacity=0;
+
+  // ---- steps tracker
+  const S=P.steps,SE=document.getElementById('steps');
+  if(t>=S.start-.1&&t<S.end+.4){
+    const a=easeOut((t-S.start)/.4),o=cl((S.end+.4-t)/.4);SE.style.opacity=Math.min(a,o);
+    SE.style.transform=`translateY(${(1-a)*-30}px)`;
+    let cur=-1;S.marks.forEach((m,i)=>{if(t>=m)cur=i});
+    S.marks.forEach((m,i)=>{const e=document.getElementById('st'+i);
+      e.className='st'+(i===cur?' on':i<cur?' done':'');
+      const k=(t-m);e.style.transform=(k>=0&&k<.5)?`scale(${1+.18*Math.sin(cl(k/.5)*Math.PI)*(1-cl(k/.5))*1.6})`:'';});
+  }else SE.style.opacity=0;
+
+  // ---- subtitles
+  const SU=document.getElementById('sub');let html='';
+  const c=P.subs.find(s=>t>=s.s&&t<s.e);
+  if(c){const k=t-c.s;const sc=.82+.18*backOut(k/.22,2.6);const op=easeOut(k/.12);
+    html=`<div class="line" style="opacity:${op};transform:scale(${sc}) translateY(${(1-easeOut(k/.2))*18}px)">`+
+      c.words.map((w,i)=>{const nx=i+1<c.words.length?c.words[i+1].t:c.e;const act=t>=w.t&&t<nx;const kk=t-w.t;
+        const pop=act?1+.05*Math.sin(cl(kk/.18)*Math.PI/2):1;const lift=act?-4:0;
+        const seen=t>=w.t;
+        return `<span class="w ${w.c} ${seen?'':'dim'}" style="transform:translateY(${lift}px) scale(${pop})">${w.w}</span>`}).join(' ')+'</div>';}
+  SU.innerHTML=html;
+
+  // ---- callouts
+  const C=document.getElementById('call');let ch='';
+  for(const co of P.callouts){const k=t-co.t;const life=co.kind==='cta'?99:co.hold;
+    if(k<0||k>life+.3)continue;
+    const inn=k<.6?elastic(k/.6):1;const out=co.kind==='cta'?1:cl((life+.3-k)/.3);
+    const rot=(1-easeOut(k/.45))*-14;const fl=Math.sin(k*2.2)*4;
+    if(co.kind==='cta'){
+      const x=540,y=1160;
+      ch+=`<div class="co" style="left:${x}px;top:${y}px"><div class="in" style="transform:scale(${inn}) rotate(${rot*.4-2}deg)">
+        ${rays(k,260)}<div class="ctabox">«${co.big}»</div>
+        <div class="lbl" style="top:120px;background:#4FC3FF;color:#06233a">${icon(co.icon)}${co.label}</div></div></div>`;
+      continue;}
+    const sz=co.kind==='year'?170:250;const x=540,y=1150;
+    ch+=`<div class="co" style="left:${x}px;top:${y+fl}px;opacity:${out}"><div class="in" style="transform:scale(${inn*(.85+.15*out)}) rotate(${rot}deg)">
+      ${rays(k,co.kind==='year'?200:150)}${ring(k)}
+      <div class="big" style="font-size:${sz}px"><span class="ol">${co.big}</span>${co.big}</div>
+      <div class="lbl" style="top:${sz*.52}px;opacity:${easeOut((k-.18)/.25)};transform:translate(-50%,${(1-backOut((k-.18)/.35))*30}px)">${icon(co.icon)}${co.label}</div>
+    </div></div>`;}
+  C.innerHTML=ch;
+}
+function rays(k,r){const p=cl(k/.5);if(p>=1)return'';let s='';
+  for(let i=0;i<10;i++){const a=i*36+18;const len=46*(1-p)+8;const d=r*(.55+.6*easeOut(p));
+    s+=`<div class="ray" style="height:${len}px;opacity:${1-p};transform:rotate(${a}deg) translateY(${d}px)"></div>`}
+  return `<div class="rays">${s}</div>`}
+function ring(k){const p=cl(k/.55);if(p>=1)return'';const d=120+380*easeOut(p);
+  return `<div class="ring" style="width:${d}px;height:${d}px;opacity:${(1-p)*.9};border-width:${8*(1-p)+1}px"></div>`}
+</script></body></html>
