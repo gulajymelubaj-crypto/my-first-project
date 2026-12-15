@@ -60,46 +60,45 @@ const total = slides.length;
 const pad = (n) => String(n).padStart(2, '0');
 
 const css = `
-@import url('https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,700;0,5..1200,800;1,5..1200,500&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=block');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Playfair:ital,opsz,wght@1,5..1200,400;1,5..1200,600&display=block');
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1350px;overflow:hidden}
-body{font-family:'Inter',sans-serif;font-variant-numeric:lining-nums;color:#FBF3E6;background:#2a1712;position:relative}
+body{font-family:'Inter',sans-serif;font-variant-numeric:lining-nums;color:#FFF;background:#1A0606;position:relative}
 .bg{position:absolute;inset:0;background:url('${photo}') center 35%/cover no-repeat}
-.bg.soft{filter:blur(6px) saturate(1.05);transform:scale(1.06)}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,18,12,.78) 0%,rgba(40,18,12,.86) 55%,rgba(30,12,8,.92) 100%)}
-.frame{position:absolute;inset:40px;border:1.5px solid rgba(251,243,230,.25);border-radius:28px}
-.top{position:absolute;top:90px;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:22px;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
-.top .num{font-variant-numeric:tabular-nums}
-.content{position:absolute;left:96px;right:96px;top:200px;bottom:170px;display:flex;flex-direction:column;justify-content:center;gap:34px}
-.kicker{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:52px;line-height:1;color:#F2B33D}
-h2{font-family:'Playfair',serif;font-weight:800;font-size:72px;line-height:1.08;letter-spacing:-.01em}
-.hl{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;color:#F2B33D;font-size:1.12em;letter-spacing:0}
-p .hl{font-size:1.15em}
-p{font-weight:400;font-size:40px;line-height:1.45;color:rgba(251,243,230,.9)}
+.bg.soft{filter:blur(7px) saturate(1.1);transform:scale(1.06)}
+.shade{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 30%,rgba(120,18,12,.72) 0%,rgba(60,8,6,.86) 55%,rgba(20,4,4,.95) 100%)}
+.top{position:absolute;top:80px;left:90px;right:90px;display:flex;justify-content:space-between;align-items:center;font-family:'Oswald';font-weight:500;font-size:26px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.content{position:absolute;left:90px;right:90px;top:190px;bottom:170px;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.kicker{font-family:'Playfair',serif;font-style:italic;font-weight:600;font-size:50px;line-height:1;color:#FF6A55}
+h2{font-family:'Oswald',sans-serif;font-weight:700;font-size:92px;line-height:1.02;text-transform:uppercase;letter-spacing:.005em}
+.hl{font-family:'Playfair',serif;font-style:italic;font-weight:400;color:#F6E3CF;text-transform:none;letter-spacing:0}
+h2 .hl{font-size:.9em}
+p .hl{font-size:1.1em;color:#FF8A76}
+p{font-weight:400;font-size:40px;line-height:1.45;color:rgba(255,255,255,.88)}
 p b,li b{font-weight:700;color:#fff}
-ol{list-style:none;counter-reset:i;display:flex;flex-direction:column;gap:22px}
-ol li{counter-increment:i;font-weight:400;font-size:40px;line-height:1.3;padding-left:76px;position:relative}
-ol li::before{content:counter(i) '.';position:absolute;left:0;top:-14px;font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-size:64px;color:#F2B33D}
-.chips{display:flex;flex-wrap:wrap;gap:16px 40px}
-.chips span{font-family:'Playfair',serif;font-weight:700;color:#F2B33D;font-size:44px}
-.calc{display:flex;flex-direction:column;gap:0;border-top:1.5px solid rgba(251,243,230,.3)}
-.calc .row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid rgba(251,243,230,.3);padding:30px 4px}
-.calc span{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-size:46px}
-.calc strong{font-family:'Playfair',serif;font-weight:800;font-size:56px;color:#F2B33D}
-.bottom{position:absolute;bottom:90px;left:96px;right:96px;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:22px;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
-.dots{display:flex;gap:10px}.dots i{width:10px;height:10px;border-radius:50%;background:rgba(251,243,230,.35)}.dots i.on{background:#F2B33D;width:30px;border-radius:5px}
+ol{list-style:none;counter-reset:i;display:flex;flex-direction:column;gap:24px}
+ol li{counter-increment:i;font-size:40px;line-height:1.3;padding-left:76px;position:relative}
+ol li::before{content:counter(i);position:absolute;left:0;top:-10px;font-family:'Oswald';font-weight:700;font-size:62px;color:#FF6A55}
+.chips{display:flex;flex-wrap:wrap;gap:16px 44px}
+.chips span{font-family:'Oswald';font-weight:700;color:#FF6A55;font-size:54px}
+.calc{display:flex;flex-direction:column;border-top:2px solid rgba(255,255,255,.25)}
+.calc .row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid rgba(255,255,255,.25);padding:28px 4px}
+.calc span{font-family:'Playfair';font-style:italic;font-weight:400;font-size:44px;color:#F6E3CF}
+.calc strong{font-family:'Oswald';font-weight:700;font-size:72px;color:#fff}
+.bottom{position:absolute;bottom:80px;left:90px;right:90px;display:flex;justify-content:space-between;align-items:center;font-family:'Oswald';font-weight:500;font-size:26px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.dots{display:flex;gap:10px}.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35)}.dots i.on{background:#FF6A55;width:30px;border-radius:5px}
 /* cover */
-.cover .shade{background:linear-gradient(180deg,rgba(30,12,8,0) 40%,rgba(30,12,8,.65) 60%,rgba(30,12,8,.96) 100%)}
-.cover .content{top:auto;bottom:150px;justify-content:flex-end;gap:6px}
-.cover h1{font-family:'Playfair',serif;font-weight:800;font-size:78px;line-height:1.06;letter-spacing:-.015em}
-.cover .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:104px;line-height:1.05;color:#F6D9A8}
-.cover .bottom{justify-content:flex-end}
-.cover .bg{background-position:center 30%}
+.cover .shade{background:linear-gradient(180deg,rgba(25,4,4,.9) 0%,rgba(60,8,6,.6) 28%,rgba(0,0,0,0) 50%,rgba(0,0,0,0) 85%,rgba(20,4,4,.5) 100%)}
+.cover .content{top:70px;left:40px;right:40px;bottom:auto;justify-content:flex-start;align-items:center;text-align:center;gap:4px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.cover h1{font-family:'Oswald',sans-serif;font-weight:700;font-size:80px;line-height:1.0;text-transform:uppercase;letter-spacing:-.005em}
+.cover .sub{font-family:'Playfair',serif;font-style:italic;font-weight:400;font-size:66px;line-height:1.15;color:#F6E3CF}
+.cover .bottom{justify-content:center}
+.cover .bg{background-position:center 18%}
 .swipe{display:flex;align-items:center;gap:14px}
-.arrow{width:50px;height:2px;background:#FBF3E6;position:relative}.arrow::after{content:'';position:absolute;right:-1px;top:-6px;width:12px;height:12px;border-top:2px solid #FBF3E6;border-right:2px solid #FBF3E6;transform:rotate(45deg)}
+.arrow{width:50px;height:2px;background:#FFF;position:relative}.arrow::after{content:'';position:absolute;right:-1px;top:-6px;width:12px;height:12px;border-top:2px solid #FFF;border-right:2px solid #FFF;transform:rotate(45deg)}
 /* cta */
-.cta .content{align-items:center;text-align:center;gap:36px}
-.word{font-family:'Playfair',serif;font-weight:800;font-size:128px;letter-spacing:.01em;color:#F2B33D;line-height:1}
+.cta .content{align-items:center;text-align:center;gap:34px}
+.word{font-family:'Oswald';font-weight:700;font-size:170px;color:#fff;line-height:1}
 .cta p{font-size:40px}
 `;
 
@@ -112,12 +111,12 @@ function page(s, i) {
   if (s.type === 'cover') {
     body = `<div class="bg"></div><div class="shade"></div>
       <div class="content">
-        <h1>Егер маған блог арқылы срочно 100 000 теңге керек болса,</h1>
+        <h1>Егер маған блог арқылы<br>срочно 100 000 теңге<br>керек болса,</h1>
         <div class="sub">мен не істер едім?</div>
       </div>
       <div class="bottom">${dots(i)}</div>`;
   } else if (s.type === 'cta') {
-    body = `<div class="bg soft"></div><div class="shade"></div><div class="frame"></div>
+    body = `<div class="bg soft"></div><div class="shade"></div>
       <div class="top"><span>Сізге де керек пе?</span><span class="num">${pad(i + 1)} / ${pad(total)}</span></div>
       <div class="content">
         <p>Блог арқылы <b>шығынсыз табыс</b> табуды, <b>тегін оқырман</b> жинауды және <b>дайын өнімді сатуды</b> үйренгіңіз келсе:</p>
@@ -126,7 +125,7 @@ function page(s, i) {
       </div>
       <div class="bottom"><span>Жазылыңыз · Сақтап қойыңыз</span>${dots(i)}</div>`;
   } else {
-    body = `<div class="bg soft"></div><div class="shade"></div><div class="frame"></div>
+    body = `<div class="bg soft"></div><div class="shade"></div>
       <div class="top"><span>100 000 ₸ жоспары</span><span class="num">${pad(i + 1)} / ${pad(total)}</span></div>
       <div class="content"><div class="kicker">${s.kicker}</div>${s.html}</div>
       <div class="bottom"><span class="swipe">Әрі қарай <span class="arrow"></span></span>${dots(i)}</div>`;
